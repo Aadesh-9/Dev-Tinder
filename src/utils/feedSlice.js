@@ -2,17 +2,28 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const feedSlice = createSlice({
   name: "feed",
-  initialState: null,
+  initialState: {
+    users: null,
+    nextPage: 1,
+    hasMore: true,
+  },
   reducers: {
     addFeed: (state, action) => {
-      return action.payload;
+      state.users = [...(state.users || []), ...action.payload];
+      state.nextPage += 1;
+      state.hasMore = action.payload.length === 10;
     },
     removeUserFromFeed: (state, action) => {
-      const newFeed = state.filter((user) => user._id !== action.payload);
-      return newFeed;
+      if (state.users) {
+        state.users = state.users.filter((user) => user._id !== action.payload);
+      }
     },
     removeFeed: () => {
-      return null;
+      return {
+        users: null,
+        nextPage: 1,
+        hasMore: true,
+      };
     },
   },
 });

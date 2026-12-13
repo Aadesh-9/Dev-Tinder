@@ -4,6 +4,7 @@ import axios from "axios";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
+import { useNavigate } from "react-router-dom";
 
 const EditProfile = ({ user }) => {
   const [firstName, setFirstName] = useState(user.firstName);
@@ -14,8 +15,8 @@ const EditProfile = ({ user }) => {
   const [about, setAbout] = useState(user.about);
   const [skills, setSkills] = useState(user.skills || []);
   const [error, setError] = useState("");
-  const [showToast, setShowToast] = useState(false);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const saveProfile = async () => {
     //clearing the errors
@@ -37,10 +38,7 @@ const EditProfile = ({ user }) => {
         }
       );
       dispatch(addUser(res.data.data));
-      setShowToast(true);
-      setTimeout(() => {
-        setShowToast(false);
-      }, 3000);
+      navigate("/feed");
     } catch (error) {
       setError(error.response.data);
     }
@@ -165,13 +163,6 @@ const EditProfile = ({ user }) => {
           user={{ firstName, lastName, photoURL, about, age, gender, skills }}
         />
       </div>
-      {showToast && (
-        <div className="toast toast-top toast-center pt-20 ">
-          <div className="alert alert-success">
-            <span>Profile saved successfully</span>
-          </div>
-        </div>
-      )}
     </>
   );
 };
