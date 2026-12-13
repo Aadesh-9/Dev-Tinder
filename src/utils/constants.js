@@ -1,0 +1,1 @@
+export const BASE_URL = "https://dev-tinder-backend-z01h.onrender.com";
