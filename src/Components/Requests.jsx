@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
 import { addRequests, removeRequest } from "../utils/requestSlice";
+import ProfileAvatar from "./ProfileAvatar";
 
 const Requests = () => {
   const dispatch = useDispatch();
@@ -62,8 +63,8 @@ const Requests = () => {
             className="flex justify-between items-center m-2 p-2  rounded-lg bg-base-300 w-2/3 mx-auto"
           >
             <div>
-              <img
-                alt="photo"
+              <ProfileAvatar
+                alt={`${firstName}'s profile photo`}
                 className="w-14 h-14 rounded-full object-contain"
                 src={photoURL}
               />

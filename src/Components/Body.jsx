@@ -21,7 +21,7 @@ const Body = () => {
       dispatch(addUser(user.data));
     } catch (err) {
       if (err.response?.status === 401) {
-        navigate("/");
+        void navigate("/");
       }
       console.log(err);
     }
@@ -29,15 +29,15 @@ const Body = () => {
 
   useEffect(() => {
     if (!user) {
-      fetchUser();
+      void fetchUser();
     }
   }, []);
   return (
-    <div>
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <div className="pt-20">
+      <main className="flex-1 pt-20">
         <Outlet />
-      </div>
+      </main>
       <Footer />
     </div>
   );

@@ -1,20 +1,17 @@
 import axios from "axios";
-import React from "react";
 import { BASE_URL } from "../utils/constants";
 import { useDispatch } from "react-redux";
 import { removeUserFromFeed } from "../utils/feedSlice";
+import ProfileAvatar from "./ProfileAvatar";
 
-const UserCard = ({ user }) => {
-  console.log(user);
+const UserCard = ({ user, isPreview = false }) => {
   const dispatch = useDispatch();
   const { _id, firstName, lastName, age, gender, about, photoURL, skills } =
     user;
 
-  console.log("Extracted Skills:", skills); // Debugging
-
   const handleSendRequest = async (status, userId) => {
     try {
-      const res = await axios.post(
+      await axios.post(
         BASE_URL + "/request/send/" + status + "/" + userId,
         {},
         {
@@ -29,8 +26,17 @@ const UserCard = ({ user }) => {
 
   return (
     <div className="card grid-rows-1 bg-base-300 w-96 shadow-xl p-3">
+      {isPreview && (
+        <p className="text-center text-sm font-semibold uppercase tracking-wide text-base-content/60">
+          Profile preview
+        </p>
+      )}
       <figure>
-        <img src={photoURL} alt="Shoes" />
+        <ProfileAvatar
+          src={photoURL}
+          alt={`${firstName || "User"}'s profile photo`}
+          className="h-64 w-full rounded-lg object-cover"
+        />
       </figure>
       <div className="card-body">
         <h2 className="card-title">{firstName + " " + lastName}</h2>
@@ -42,7 +48,7 @@ const UserCard = ({ user }) => {
             <div className="flex flex-wrap gap-2">
               {skills.map((skill, index) => (
                 <span
-                  key={index}
+                  key={skill}
                   className="bg-blue-200 text-blue-700 px-2 py-1 rounded-lg text-sm"
                 >
                   {skill.trim()}
@@ -51,24 +57,22 @@ const UserCard = ({ user }) => {
             </div>
           </div>
         )}
-        <div className="card-actions justify-center my-4">
-          <button
-            className="btn btn-accent"
-            onClick={() => {
-              handleSendRequest("ignored", _id);
-            }}
-          >
-            Ignore
-          </button>
-          <button
-            className="btn btn-secondary"
-            onClick={() => {
-              handleSendRequest("intrested", _id);
-            }}
-          >
-            Intrested
-          </button>
-        </div>
+        {!isPreview && (
+          <div className="card-actions justify-center my-4">
+            <button
+              className="btn btn-accent"
+              onClick={() => handleSendRequest("ignored", _id)}
+            >
+              Ignore
+            </button>
+            <button
+              className="btn btn-secondary"
+              onClick={() => handleSendRequest("intrested", _id)}
+            >
+              Interested
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

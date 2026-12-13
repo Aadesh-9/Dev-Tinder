@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import UserCard from "./UserCard";
 import axios from "axios";
 import { BASE_URL } from "../utils/constants";
@@ -6,9 +6,9 @@ import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 
 const EditProfile = ({ user }) => {
-  const [firstName, setFirstname] = useState(user.firstName);
+  const [firstName, setFirstName] = useState(user.firstName);
   const [lastName, setLastName] = useState(user.lastName);
-  const [photoURL, setPhotoURL] = useState(user.photoURL);
+  const [photoURL, setPhotoURL] = useState(user.photoURL || "");
   const [age, setAge] = useState(user.age || "");
   const [gender, setGender] = useState(user.gender);
   const [about, setAbout] = useState(user.about);
@@ -48,8 +48,8 @@ const EditProfile = ({ user }) => {
 
   return (
     <>
-      <div className="flex justify-center  my-10 max ">
-        <div className="flex justify-center mx-10 ">
+      <div className="flex flex-col items-center gap-8 my-10 px-4">
+        <div className="flex justify-center">
           <div className="card bg-base-300 w-96 shadow-xl">
             <div className="card-body">
               <h2 className="card-title justify-center">Edit Profile</h2>
@@ -61,7 +61,7 @@ const EditProfile = ({ user }) => {
                   <input
                     type="text"
                     value={firstName}
-                    onChange={(e) => setFirstname(e.target.value)}
+                    onChange={(e) => setFirstName(e.target.value)}
                     className="input input-bordered w-full max-w-xs"
                   />
                 </label>
@@ -89,7 +89,7 @@ const EditProfile = ({ user }) => {
                 </label>
                 <label className="form-control w-full max-w-xs my-2">
                   <div className="label">
-                    <span className="label-text">PhotoURL</span>
+                    <span className="label-text">Profile photo URL</span>
                   </div>
                   <input
                     type="text"
@@ -161,7 +161,8 @@ const EditProfile = ({ user }) => {
           </div>
         </div>
         <UserCard
-          user={{ firstName, lastName, photoURL, about, age, gender , skills }}
+          isPreview
+          user={{ firstName, lastName, photoURL, about, age, gender, skills }}
         />
       </div>
       {showToast && (

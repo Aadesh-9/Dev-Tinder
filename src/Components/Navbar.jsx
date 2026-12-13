@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
 import { removeUser } from "../utils/userSlice";
 import { removeFeed } from "../utils/feedSlice";
+import ProfileAvatar from "./ProfileAvatar";
 
 const Navbar = () => {
   const user = useSelector((store) => store.user);
@@ -44,7 +45,11 @@ const Navbar = () => {
                 className="btn btn-ghost btn-circle avatar hover:bg-gray-700 transition"
               >
                 <div className="w-10 rounded-full border border-gray-500">
-                  <img alt="User Photo" src={user.photoURL} />
+                  <ProfileAvatar
+                    alt="User profile photo"
+                    src={user.photoURL}
+                    className="h-full w-full rounded-full object-cover"
+                  />
                 </div>
               </div>
               <ul

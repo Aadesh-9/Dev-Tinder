@@ -3,6 +3,7 @@ import { BASE_URL } from "../utils/constants";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnection, removeConnection } from "../utils/connectionSlice";
+import ProfileAvatar from "./ProfileAvatar";
 
 const Connections = () => {
  
@@ -47,8 +48,8 @@ const Connections = () => {
         return (
           <div key={_id} className="flex items-center m-2 p-2  rounded-lg bg-base-300 w-1/2 mx-auto">
             <div>
-              <img
-                alt="photo"
+              <ProfileAvatar
+                alt={`${firstName}'s profile photo`}
                 className="w-14 h-14 rounded-full object-contain"
                 src={photoURL}
               />
